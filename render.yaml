@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: daifugo-online
+    runtime: node
+    buildCommand: "cd server && npm install && cd ../client && npm install && npm run build"
+    startCommand: "NODE_ENV=production node server/server.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
